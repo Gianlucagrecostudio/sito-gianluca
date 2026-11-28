@@ -4,7 +4,7 @@ const L=[['home','Home','index.html'],['chi-sono','Chi sono','chi-sono.html'],['
 const lk=L.map(([k,t,h])=>`<a href="${h}"${k==pg?' aria-current="page"':''}>${t}</a>`).join('');
 const SM=[['Postura e valutazione','postura'],['Personal training','training'],['Attività di gruppo','gruppo'],['Psicomotricità bambini','bambini'],['Attività in acqua','acqua'],['Longevity e benessere','longevity'],['Servizi complementari','complementari']];
 const nv=L.map(([k,t,h])=>{const a=`<a href="${h}"${k==pg?' aria-current="page"':''}>${t}</a>`;return k=='servizi'?`<div class="dd">${a}<div class="sm">${SM.map(([n,i])=>`<a href="servizi.html#${i}">${n}</a>`).join('')}</div></div>`:a}).join('');
-document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap"><a class="logo" href="index.html"><svg class="mk" viewBox="0 0 48 40" fill="none" stroke="#27C9F0" stroke-width="3.5" stroke-linecap="round"><path d="M22 8a13 13 0 1 0 0 24c5 0 8-2 10-5v-7H21"/><path d="M42 12a13 13 0 0 0-14-5"/></svg><span><b>GIANLUCA GRECO</b><small>POSTUROLOGIA · MOVIMENTO · LONGEVITY</small></span></a><nav id="nv">${nv}</nav><a class="btn" href="contatti.html">Prenota ora →</a><button class="burger" aria-label="Menu">☰</button></div></header>`);
+document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap"><a class="logo" href="index.html"><svg class="mk" viewBox="0 0 48 40" fill="none" stroke="#27C9F0" stroke-width="3.5" stroke-linecap="round"><path d="M22 8a13 13 0 1 0 0 24c5 0 8-2 10-5v-7H21"/><path d="M42 12a13 13 0 0 0-14-5" stroke="#E8D3A0"/></svg><span><b>GIANLUCA GRECO</b><small>POSTUROLOGIA · MOVIMENTO · LONGEVITY</small></span></a><nav id="nv">${nv}</nav><a class="btn" href="contatti.html">Prenota ora →</a><button class="burger" aria-label="Menu">☰</button></div></header>`);
 const ind=[s0.indirizzo,[s0.cap,s0.citta].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap foot"><div><b>GIANLUCA GRECO</b><p>Dott. Gianluca Greco<br>Chinesiologo Clinico | Posturologo Clinico LM-67<br>Esperto in Longevity</p><p class="serif">Più capacità. Più autonomia. Più vita.</p></div><nav>${lk}</nav><div><p>${ind}</p>${D.telefono?`<p><a href="tel:${D.telefono}">${D.telefono}</a></p>`:''}${D.email?`<p><a href="mailto:${D.email}">${D.email}</a></p>`:''}</div></div><div class="wrap copy">© ${new Date().getFullYear()} Dott. Gianluca Greco</div></footer>`);
 if(s0.citta)document.title+=' a '+s0.citta;
@@ -16,14 +16,19 @@ const T=$('.top'),H=$('.hero'),on=()=>{T.classList.toggle('on',scrollY>40||!H);i
 $('.burger').onclick=()=>$('#nv').classList.toggle('open');
 // Comparsa morbida
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.r').forEach(e=>io.observe(e));
-// Piccola illustrazione DNA (puntini turchesi)
+// DNA a nuvola di puntini (come nel riferimento): cyan, bianco e oro
 const cv=$('#dna');
-if(cv){const x=cv.getContext('2d');let t=0;const fit=()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
-(function f(){const w=cv.clientWidth,h=cv.clientHeight,n=150;x.clearRect(0,0,w,h);if(!red)t+=.006;
-for(let i=0;i<n;i++){const u=i/n,y=u*h,c=w/2+w*.08*Math.sin(u*3.2),p=u*15+t,m=.55+.45*Math.sin(u*Math.PI),a=[Math.sin(p),Math.sin(p+Math.PI)];
-if(i%5==0){x.strokeStyle='rgba(183,195,204,.22)';x.beginPath();x.moveTo(c+a[0]*w*.2*m,y);x.lineTo(c+a[1]*w*.2*m,y);x.stroke()}
-[0,1].forEach(k=>{const z=Math.cos(p+k*Math.PI);x.fillStyle=`rgba(39,201,240,${.3+.35*(z+1)/2+.2})`;x.beginPath();x.arc(c+a[k]*w*.2*m,y,1.2+2*(z+1)/2,0,7);x.fill()})}
-requestAnimationFrame(f)})()}
+if(cv){const x=cv.getContext('2d'),lt=cv.hasAttribute('data-light'),N=innerWidth<700?900:1800,TH=-.38,cT=Math.cos(TH),sT=Math.sin(TH);let t=0,mx=.5,W,Hh;
+const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;Hh=cv.clientHeight;cv.width=W*d;cv.height=Hh*d;x.setTransform(d,0,0,d,0,0)};fit();addEventListener('resize',fit);
+addEventListener('pointermove',e=>mx=e.clientX/innerWidth);
+const mix=(p,q,k)=>p.map((v,i)=>v+(q[i]-v)*k),C=lt?[[20,170,215],[24,70,140],[196,150,70]]:[[39,201,240],[255,255,255],[232,211,160]];
+const Q=Array.from({length:N},(_,i)=>{const u=Math.random(),r=Math.random();return{u,k:Math.random()<.5?0:Math.PI,j:[Math.random()-.5,Math.random()-.5,Math.random()-.5],s:r*r*r,rung:i%6==0,v:Math.random(),c:(u<.5?mix(C[0],C[1],u*2):mix(C[1],C[2],(u-.5)*2)).map(Math.round)}});
+const draw=()=>{x.clearRect(0,0,W,Hh);x.globalCompositeOperation=lt?'source-over':'lighter';
+for(const q of Q){const a=q.u*22+t,R=W*.2*(.8+.2*Math.sin(q.u*Math.PI)),sp=8+34*q.s;let X,Z;
+if(q.rung){X=R*Math.cos(a)*(1-2*q.v);Z=R*Math.sin(a)*(1-2*q.v)}else{X=R*Math.cos(a+q.k);Z=R*Math.sin(a+q.k)}
+X+=q.j[0]*sp;Z+=q.j[2]*sp;const Y=(q.u-.5)*Hh*1.15+q.j[1]*sp,xr=X*cT-Y*sT,yr=X*sT+Y*cT,f=640/(640-Z),d=(Z/R+1)/2;
+x.fillStyle=`rgba(${q.c[0]},${q.c[1]},${q.c[2]},${(lt?.5:.25)+.5*d})`;const z=(.9+2.2*d)*(q.rung?.7:1);x.fillRect(W*.52+xr*f,Hh/2+yr*f,z,z)}};
+(function f(){if(!matchMedia('(prefers-reduced-motion:reduce)').matches)t+=.004+Math.abs(mx-.5)*.02;draw();requestAnimationFrame(f)})()}
 // Movement Profile (esempio dimostrativo)
 const R=$('#radar');
 if(R){const N=['Forza','Equilibrio','Mobilità','Cammino','Funzionalità','Controllo motorio','Potenza','Capacità aerobica'],A=[.45,.5,.4,.55,.5,.42,.35,.48],B=[.7,.72,.66,.75,.74,.68,.6,.7];
@@ -35,10 +40,4 @@ const P=$('#prezzi');if(P)D.prezzi.forEach(p=>{const r=el('div','prezzo'),l=el('
 const S=$('#sedi');if(S){D.sedi.forEach(s=>{S.append(el('h3',0,s.nome),el('p',0,[s.indirizzo,[s.cap,s.citta].filter(Boolean).join(' ')].filter(Boolean).join(', ')));if(s.note)S.append(el('p',0,s.note))});
 $('#orari').append(...D.orari.map(o=>el('p',0,`${o.giorni}: ${o.ore}`)));
 [[D.whatsapp,'WhatsApp','https://wa.me/'+D.whatsapp],[D.telefono,'Chiama','tel:'+D.telefono],[D.email,'Scrivi una email','mailto:'+D.email]].forEach(([v,t,h])=>{if(v){const a=el('a','btn soft',t);a.href=h;$('#canali').append(a)}})}
-const M=$('textarea');if(M&&location.search.includes('azienda'))M.value='Sono un’azienda e vorrei sviluppare un progetto di welfare aziendale.';
-// Form -> Supabase (o email)
-const F=$('#form');if(F)F.onsubmit=async e=>{e.preventDefault();const o=$('#esito'),d=Object.fromEntries(new FormData(F)),sb=D.supabase;
-if(!d.nome.trim()||(!d.telefono.trim()&&!d.email.trim())){o.textContent='Inserisci il nome e almeno un recapito (telefono o email).';return}
-if(sb.url&&sb.anonKey){try{const r=await fetch(`${sb.url}/rest/v1/${sb.tabella}`,{method:'POST',headers:{'Content-Type':'application/json',apikey:sb.anonKey,...(sb.anonKey.startsWith('eyJ')?{Authorization:'Bearer '+sb.anonKey}:{}),Prefer:'return=minimal'},body:JSON.stringify(d)});if(!r.ok)throw 0;F.reset();o.textContent='Richiesta inviata. Ti ricontatto al più presto.'}catch{o.textContent='Invio non riuscito. Riprova tra poco o contattami direttamente.'}}
-else if(D.email)location.href=`mailto:${D.email}?subject=${encodeURIComponent('Richiesta di valutazione')}&body=${encodeURIComponent(`${d.nome}\n${d.telefono}\n${d.email}\n\n${d.messaggio}`)}`;
-else o.textContent='Il modulo non è ancora attivo: imposta Supabase o l’email in data.js.'};
+const M=$('textarea');if(M&&location.search.includes('azienda'))M.value='Sono
