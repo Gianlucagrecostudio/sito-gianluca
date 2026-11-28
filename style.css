@@ -301,3 +301,16 @@ footer a:hover {
     max-width: 100%;
   }
 }
+/* MENU MOBILE - MOSTRA LE SOTTOCATEGORIE */
+
+@media (max-width: 960px) {
+  .dd .sm {
+    display: block !important;
+    position: static !important;
+    padding-left: 18px;
+  }
+
+  .dd {
+    position: static !important;
+  }
+}
