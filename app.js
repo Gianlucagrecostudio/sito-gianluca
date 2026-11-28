@@ -17,10 +17,10 @@ const fit=()=>{const d=devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=c
 addEventListener('pointermove',e=>mx=e.clientX/innerWidth);
 (function f(){const w=cv.clientWidth,h=cv.clientHeight,n=24,A=Math.min(w*.3,95);x.clearRect(0,0,w,h);if(!red)t+=.012+Math.abs(mx-.5)*.05;
 const P=[];for(let i=0;i<n;i++){const y=(i+.5)/n*h,c=w/2+20*Math.sin(y/h*Math.PI*1.7),p=i*.45+t,s=Math.sin(p);P.push({y,a:c+A*s,b:c-A*s,z:Math.cos(p)})}
-x.lineWidth=3;x.lineCap='round';P.forEach(q=>{x.strokeStyle='rgba(142,132,201,.28)';x.beginPath();x.moveTo(q.a,q.y);x.lineTo(q.b,q.y);x.stroke()});
+x.lineWidth=3;x.lineCap='round';P.forEach(q=>{x.strokeStyle='rgba(176,141,79,.32)';x.beginPath();x.moveTo(q.a,q.y);x.lineTo(q.b,q.y);x.stroke()});
 const dot=(px,y,z,col)=>{x.fillStyle=col;x.globalAlpha=.55+.45*z;x.beginPath();x.arc(px,y,8+5*z,0,7);x.fill();x.globalAlpha=1};
-[-1,1].forEach(side=>P.forEach(q=>{if(q.z*side>=0)return;dot(q.a,q.y,q.z,'#B7ABEA');dot(q.b,q.y,-q.z,'#F2B3AC')}));
-[-1,1].forEach(side=>P.forEach(q=>{if(q.z*side<0)return;dot(q.a,q.y,q.z,'#8E84C9');dot(q.b,q.y,-q.z,'#E98F86')}));
+[-1,1].forEach(side=>P.forEach(q=>{if(q.z*side>=0)return;dot(q.a,q.y,q.z,'#9FB6D6');dot(q.b,q.y,-q.z,'#E3CF9F')}));
+[-1,1].forEach(side=>P.forEach(q=>{if(q.z*side<0)return;dot(q.a,q.y,q.z,'#2F4A7A');dot(q.b,q.y,-q.z,'#B08D4F')}));
 requestAnimationFrame(f)})()}
 
 // Percorsi: scegli l'obiettivo e si apre la scheda giusta
