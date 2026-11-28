@@ -2,7 +2,9 @@ const D=window.SITO,$=s=>document.querySelector(s),pg=document.body.dataset.page
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const L=[['home','Home','index.html'],['chi-sono','Chi sono','chi-sono.html'],['servizi','Servizi','servizi.html'],['longevity','Longevity','longevity.html'],['corporate','Corporate','corporate.html'],['blog','Blog','blog.html'],['contatti','Contatti','contatti.html']];
 const lk=L.map(([k,t,h])=>`<a href="${h}"${k==pg?' aria-current="page"':''}>${t}</a>`).join('');
-document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap"><a class="logo" href="index.html"><b>GIANLUCA GRECO</b><small>POSTUROLOGIA · MOVIMENTO · LONGEVITY</small></a><nav id="nv">${lk}</nav><a class="btn" href="contatti.html">Prenota ora</a><button class="burger" aria-label="Menu">☰</button></div></header>`);
+const SM=[['Postura e valutazione','postura'],['Personal training','training'],['Attività di gruppo','gruppo'],['Psicomotricità bambini','bambini'],['Attività in acqua','acqua'],['Longevity e benessere','longevity'],['Servizi complementari','complementari']];
+const nv=L.map(([k,t,h])=>{const a=`<a href="${h}"${k==pg?' aria-current="page"':''}>${t}</a>`;return k=='servizi'?`<div class="dd">${a}<div class="sm">${SM.map(([n,i])=>`<a href="servizi.html#${i}">${n}</a>`).join('')}</div></div>`:a}).join('');
+document.body.insertAdjacentHTML('afterbegin',`<header class="top"><div class="wrap"><a class="logo" href="index.html"><svg class="mk" viewBox="0 0 48 40" fill="none" stroke="#27C9F0" stroke-width="3.5" stroke-linecap="round"><path d="M22 8a13 13 0 1 0 0 24c5 0 8-2 10-5v-7H21"/><path d="M42 12a13 13 0 0 0-14-5"/></svg><span><b>GIANLUCA GRECO</b><small>POSTUROLOGIA · MOVIMENTO · LONGEVITY</small></span></a><nav id="nv">${nv}</nav><a class="btn" href="contatti.html">Prenota ora →</a><button class="burger" aria-label="Menu">☰</button></div></header>`);
 const ind=[s0.indirizzo,[s0.cap,s0.citta].filter(Boolean).join(' ')].filter(Boolean).join(', ');
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="wrap foot"><div><b>GIANLUCA GRECO</b><p>Dott. Gianluca Greco<br>Chinesiologo Clinico | Posturologo Clinico LM-67<br>Esperto in Longevity</p><p class="serif">Più capacità. Più autonomia. Più vita.</p></div><nav>${lk}</nav><div><p>${ind}</p>${D.telefono?`<p><a href="tel:${D.telefono}">${D.telefono}</a></p>`:''}${D.email?`<p><a href="mailto:${D.email}">${D.email}</a></p>`:''}</div></div><div class="wrap copy">© ${new Date().getFullYear()} Dott. Gianluca Greco</div></footer>`);
 if(s0.citta)document.title+=' a '+s0.citta;
@@ -20,7 +22,7 @@ if(cv){const x=cv.getContext('2d');let t=0;const fit=()=>{const d=devicePixelRat
 (function f(){const w=cv.clientWidth,h=cv.clientHeight,n=150;x.clearRect(0,0,w,h);if(!red)t+=.006;
 for(let i=0;i<n;i++){const u=i/n,y=u*h,c=w/2+w*.08*Math.sin(u*3.2),p=u*15+t,m=.55+.45*Math.sin(u*Math.PI),a=[Math.sin(p),Math.sin(p+Math.PI)];
 if(i%5==0){x.strokeStyle='rgba(183,195,204,.22)';x.beginPath();x.moveTo(c+a[0]*w*.2*m,y);x.lineTo(c+a[1]*w*.2*m,y);x.stroke()}
-[0,1].forEach(k=>{const z=Math.cos(p+k*Math.PI);x.fillStyle=`rgba(53,214,210,${.3+.35*(z+1)/2+.2})`;x.beginPath();x.arc(c+a[k]*w*.2*m,y,1.2+2*(z+1)/2,0,7);x.fill()})}
+[0,1].forEach(k=>{const z=Math.cos(p+k*Math.PI);x.fillStyle=`rgba(39,201,240,${.3+.35*(z+1)/2+.2})`;x.beginPath();x.arc(c+a[k]*w*.2*m,y,1.2+2*(z+1)/2,0,7);x.fill()})}
 requestAnimationFrame(f)})()}
 // Movement Profile (esempio dimostrativo)
 const R=$('#radar');
