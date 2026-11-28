@@ -314,3 +314,17 @@ footer a:hover {
     position: static !important;
   }
 }
+
+/* CORREZIONE VISIBILITA' TESTI */
+
+.r {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
+.r.in {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
