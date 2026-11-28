@@ -111,3 +111,34 @@ h2+.areas,h2+.mini,h2+.tests,h2+.prezzi{margin-top:3.2rem}
 .grp ul{gap:1.2rem;font-size:1.15rem}
 .grp h2{margin:0}
 @media(max-width:700px){main>section{padding:5rem 0}.split2{gap:3rem}.grp{padding:2.6rem 0}}
+/* spazi e liste più ariose */
+main>section{padding:8rem 0}
+h2{margin-bottom:1.6rem}
+p{margin-bottom:1.3rem}
+.kick{margin-bottom:1.4rem}
+.split2{gap:5rem}
+.split{padding:3rem 0 8rem}
+.hero h1:after{margin-top:1.8rem}
+h2+.areas,h2+.mini,h2+.tests,h2+.prezzi{margin-top:3.2rem}
+.areas,.mini,.dark .areas{display:grid;gap:2.2rem 3rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));background:none;border:0;border-radius:0;overflow:visible}
+.areas>div,.mini div,.dark .areas>div{background:none;padding:.2rem 0 .2rem 1.3rem;border:0;border-left:2px solid var(--cyan);font-size:1.2rem;font-weight:400}
+.mini b{font-weight:500;margin-bottom:.4rem}
+.mini span,.areas small{display:block;font-size:1rem;font-weight:300;color:var(--mut)}
+.tests{gap:2.4rem 3rem;margin-top:3.2rem}
+.glass{background:none;border:0;border-left:2px solid var(--cyan);border-radius:0;padding:.2rem 0 .2rem 1.3rem;backdrop-filter:none}
+.grp{padding:3.6rem 0;gap:3rem}
+.grp ul{gap:1.2rem;font-size:1.15rem}
+.grp h2{margin:0}
+@media(max-width:700px){main>section{padding:5rem 0}.split2{gap:3rem}.grp{padding:2.6rem 0}}
+
+/* un po' d'oro e DNA grande */
+:root{--gold:#C9A25E;--gold-l:#E8D3A0;--gold-d:#9A7430}
+h2:after{content:"";display:block;width:56px;height:2px;margin-top:1rem;background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.dark .kick,.pan .kick{color:var(--gold-l)}.dark h2 em,.pan h2 em{color:var(--gold-l)}
+.top.on{border-bottom:1px solid rgba(201,162,94,.35)}.payoff{border-left-color:var(--gold)}
+.card{border:1px solid rgba(201,162,94,.3)}.card .go{color:var(--gold-l)}
+.pan h2:after{background:var(--gold)}.pan .btn.ghost{border-color:var(--gold-l);color:var(--gold-l)}
+.areas>div,.mini div,.dark .areas>div,.glass{border-left-color:var(--gold)}
+.foto{border:1px solid rgba(201,162,94,.55)}.prezzo b{color:var(--gold-d)}footer b{color:var(--gold-l)}
+#dna{display:block;width:100%;height:560px}@media(max-width:800px){#dna{height:380px}}
+.split2 .areas{grid-template-columns:repeat(2,1fr);gap:1.3rem 2rem;margin-top:2rem}
