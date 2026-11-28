@@ -142,3 +142,162 @@ h2:after{content:"";display:block;width:56px;height:2px;margin-top:1rem;backgrou
 .foto{border:1px solid rgba(201,162,94,.55)}.prezzo b{color:var(--gold-d)}footer b{color:var(--gold-l)}
 #dna{display:block;width:100%;height:560px}@media(max-width:800px){#dna{height:380px}}
 .split2 .areas{grid-template-columns:repeat(2,1fr);gap:1.3rem 2rem;margin-top:2rem}
+
+/* ==========================================
+   GIANLUCA GRECO - PREMIUM DESIGN UPDATE
+   ========================================== */
+
+:root {
+  --navy: #071522;
+  --navy2: #0c2434;
+  --petrol: #104b59;
+  --cyan: #38c8df;
+  --warm: #f5f7f8;
+  --grey: #e5ebee;
+  --ink: #102333;
+  --mut: #647684;
+  --steel: #b7c5ce;
+  --gold: #c9a25e;
+}
+
+/* SCORRIMENTO */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* TESTI */
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--warm);
+  color: var(--ink);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 6vw, 5.8rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+}
+
+/* COLORI DISTINTIVI */
+.kick, .eyebrow {
+  color: var(--cyan);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+a {
+  transition: color .25s ease, opacity .25s ease;
+}
+
+/* PULSANTI */
+button, .btn {
+  transition: all .3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+
+/* IMMAGINI */
+img {
+  max-width: 100%;
+}
+
+.band img,
+.duo img,
+.split2 img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* CARD SERVIZI */
+.grid4 > * {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.grid4 > *:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 45px rgba(5, 24, 39, .13);
+}
+
+/* SEZIONI */
+section {
+  position: relative;
+}
+
+.band,
+.duo,
+.white,
+.dark {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+/* LINEE E DETTAGLI */
+hr {
+  border: 0;
+  border-top: 1px solid rgba(120, 150, 165, .25);
+}
+
+/* FOOTER */
+footer {
+  background: var(--navy);
+  color: #dce5eb;
+}
+
+footer a:hover {
+  color: var(--cyan);
+}
+
+/* ANIMAZIONI */
+@media (prefers-reduced-motion: no-preference) {
+  .r {
+    transition: opacity .7s ease, transform .7s ease;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 9vw, 2.8rem);
+  }
+
+  .band,
+  .duo,
+  .white,
+  .dark {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+
+  .duo,
+  .split2 {
+    grid-template-columns: 1fr;
+  }
+
+  .btn {
+    max-width: 100%;
+  }
+}
