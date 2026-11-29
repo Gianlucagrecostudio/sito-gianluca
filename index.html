@@ -1,352 +1,191 @@
+from pathlib import Path
 
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>Gianluca Greco | Posturologia · Movimento · Longevity</title>
-  <meta name="description" content="Scopri i percorsi di posturologia, movimento, allenamento funzionale e longevity del Dott. Gianluca Greco a Bolzano.">
-
-  <meta name="theme-color" content="#06111F">
+  <meta name="description" content="Posturologia, valutazione del movimento, allenamento funzionale e percorsi di longevity del Dott. Gianluca Greco a Bolzano.">
+  <meta name="theme-color" content="#071522">
   <link rel="canonical" href="https://www.gianlucagreco.it/">
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body data-page="home">
-
 <main>
 
-  <!-- HERO -->
+  <!-- HERO: utilizza la foto già presente nella root del repository -->
   <section class="hero">
     <div class="bg"></div>
-
-    <img src="img/hero.jpg" alt="Movimento e benessere">
-
-    <video autoplay muted loop playsinline poster="img/hero.jpg">
-      <source src="video/hero.mp4" type="video/mp4">
-    </video>
-
+    <img src="hero.jpg" alt="Una donna in movimento in un paesaggio alpino">
     <div class="wrap">
       <p class="kick">POSTUROLOGIA · MOVIMENTO · LONGEVITY</p>
-
-      <h1>
-        Il tuo corpo.<br>
-        Il tuo movimento.<br>
-        La tua <em>evoluzione.</em>
-      </h1>
-
-      <p class="lead">
-        Postura, movimento e strategie di longevity
-        per migliorare la tua qualità di vita,
-        oggi e domani.
-      </p>
-
+      <h1>Il tuo corpo.<br>Il tuo movimento.<br>La tua <em>evoluzione.</em></h1>
+      <p class="lead">Postura, movimento e strategie di longevity per migliorare la tua qualità di vita, oggi e domani.</p>
       <div class="cta">
         <a class="btn" href="contatti.html">Prenota una valutazione →</a>
-        <a class="btn ghost" href="servizi.html">Scopri i servizi</a>
+        <a class="btn ghost" href="servizi.html">Scopri i percorsi</a>
       </div>
     </div>
-
-    <p class="payoff">Più capacità. Più autonomia. Più vita.</p>
+    <p class="payoff">Più capacità.<br>Più autonomia.<br>Più vita.</p>
   </section>
 
-
-  <!-- PRESENTAZIONE -->
+  <!-- APPROCCIO -->
   <section class="white">
     <div class="wrap split2">
-
       <div class="r">
         <p class="kick">UN APPROCCIO PERSONALIZZATO</p>
-
-        <h2>
-          Il movimento è il punto di partenza.
-          <em>La persona è al centro.</em>
-        </h2>
-
-        <p>
-          Ogni corpo ha caratteristiche, esigenze
-          e obiettivi differenti. Il percorso parte
-          dalla conoscenza della persona e si sviluppa
-          attraverso valutazione, esercizio e
-          programmazione personalizzata.
-        </p>
-
-        <a class="btn dk" href="chi-sono.html">
-          Conosci il mio metodo →
-        </a>
+        <h2>Il movimento è il punto di partenza. <em>La persona è al centro.</em></h2>
+        <p>Ogni persona ha una storia, caratteristiche e obiettivi differenti. Per questo ogni percorso inizia dall'ascolto e dalla valutazione, e prosegue con un programma costruito sulle reali esigenze individuali.</p>
+        <p>Postura, esercizio e monitoraggio diventano strumenti per sviluppare capacità, consapevolezza e autonomia nel tempo.</p>
+        <a class="btn dk" href="chi-sono.html">Conosci il mio metodo →</a>
       </div>
-
       <div class="glass">
-        <p class="kick">LA NOSTRA FILOSOFIA</p>
-        <h3>Muoversi meglio. Vivere meglio.</h3>
-        <p>
-          Capacità motorie, consapevolezza,
-          autonomia e qualità della vita.
-        </p>
+        <p class="kick">IL METODO</p>
+        <h3>Valutare. Programmare. Muoversi. Verificare.</h3>
+        <p>Un percorso chiaro, graduale e personalizzato: si parte dal punto in cui sei, si definiscono obiettivi realistici e si osservano i progressi.</p>
       </div>
-
     </div>
   </section>
 
-
-  <!-- SERVIZI -->
+  <!-- QUATTRO AREE PRINCIPALI -->
   <section class="band">
     <div class="wrap">
-
-      <p class="kick">I NOSTRI PERCORSI</p>
-      <h2 style="color:white">
-        Trova il percorso
-        <em>più adatto a te.</em>
-      </h2>
-
-      <p>
-        Attività individuali e di gruppo,
-        valutazioni e programmi personalizzati.
-      </p>
-
+      <p class="kick">I PERCORSI PRINCIPALI</p>
+      <h2 style="color:white">Trova il percorso <em>più adatto a te.</em></h2>
+      <p>Quattro aree di lavoro, un unico obiettivo: aiutarti a muoverti meglio e a sviluppare le tue capacità.</p>
       <div class="grid4">
-
-        <a class="card" href="postura.html">
-          <img src="img/postura.jpg" alt="Valutazione posturale">
+        <a class="card" href="servizi.html#postura">
           <div class="cap">
             <h3>Postura e valutazione</h3>
-            <p>Conoscere il proprio corpo e il proprio movimento.</p>
+            <p>Conoscere il proprio corpo, osservare il movimento e individuare le aree su cui lavorare.</p>
             <span class="go">Scopri di più →</span>
           </div>
         </a>
-
-        <a class="card" href="personal-training.html">
-          <img src="img/dimagrimento.jpg" alt="Personal training">
+        <a class="card" href="servizi.html#training">
           <div class="cap">
-            <h3>Personal training</h3>
-            <p>Allenamento, forza e percorsi individuali.</p>
+            <h3>Dimagrimento e ricomposizione</h3>
+            <p>Un programma di esercizio progressivo per lavorare su forza, forma fisica e composizione corporea.</p>
             <span class="go">Scopri di più →</span>
           </div>
         </a>
-
-        <a class="card" href="attivita-gruppo.html">
-          <img src="img/functional.jpg" alt="Attività motoria di gruppo">
+        <a class="card" href="servizi.html#gruppo">
           <div class="cap">
-            <h3>Attività di gruppo</h3>
-            <p>Movimento, ginnastica e allenamento funzionale.</p>
+            <h3>Functional training</h3>
+            <p>Allenare forza, equilibrio, coordinazione e capacità utili nella vita quotidiana.</p>
             <span class="go">Scopri di più →</span>
           </div>
         </a>
-
         <a class="card" href="longevity.html">
-          <img src="img/longevity.jpg" alt="Longevity">
           <div class="cap">
-            <h3>Longevity Protocol</h3>
-            <p>Allenare e monitorare le capacità funzionali.</p>
+            <h3>Longevity protocol</h3>
+            <p>Valutare e allenare le capacità funzionali per sostenere autonomia e qualità della vita.</p>
             <span class="go">Scopri di più →</span>
           </div>
         </a>
-
       </div>
-
-      <p style="margin-top:2rem">
-        <a class="btn ghost" href="servizi.html">Tutti i servizi →</a>
-      </p>
-
+      <p style="margin-top:2rem"><a class="btn ghost" href="servizi.html">Esplora tutti i servizi →</a></p>
     </div>
   </section>
 
-
-  <!-- ALTRE ATTIVITA -->
+  <!-- ATTIVITA' PER ETA' E BISOGNI -->
   <section class="white">
     <div class="wrap">
-
-      <p class="kick">PER OGNI ETÀ E NECESSITÀ</p>
+      <p class="kick">ATTIVITÀ PER PERSONE E FASI DI VITA DIVERSE</p>
       <h2>Il movimento <em>in tutte le sue forme.</em></h2>
-
+      <p>Dall'età evolutiva all'età adulta, fino al mantenimento delle capacità motorie nel tempo: le attività vengono adattate alla persona e al contesto.</p>
       <div class="grid4">
-
-        <a class="card" href="psicomotricita.html">
-          <img src="img/bambini.jpg" alt="Psicomotricità bambini">
-          <div class="cap">
-            <h3>Psicomotricità</h3>
-            <p>Coordinazione, equilibrio e sviluppo motorio.</p>
-            <span class="go">Scopri di più →</span>
-          </div>
+        <a class="card" href="servizi.html#bambini">
+          <div class="cap"><h3>Bambini e psicomotricità</h3><p>Gioco, coordinazione, equilibrio e sviluppo degli schemi motori.</p><span class="go">Scopri di più →</span></div>
         </a>
-
-        <a class="card" href="over-60.html">
-          <img src="img/over60.jpg" alt="Attività motoria over 60">
-          <div class="cap">
-            <h3>Attività Over 60</h3>
-            <p>Autonomia, mobilità ed equilibrio.</p>
-            <span class="go">Scopri di più →</span>
-          </div>
+        <a class="card" href="servizi.html#gruppo">
+          <div class="cap"><h3>Adulti e over 60</h3><p>Mobilità, forza, equilibrio e mantenimento dell'autonomia.</p><span class="go">Scopri di più →</span></div>
         </a>
-
-        <a class="card" href="acqua.html">
-          <img src="img/piscina.jpg" alt="Attività in acqua">
-          <div class="cap">
-            <h3>Attività in acqua</h3>
-            <p>Acquagym e movimento in piscina.</p>
-            <span class="go">Scopri di più →</span>
-          </div>
+        <a class="card" href="servizi.html#acqua">
+          <div class="cap"><h3>Piscina e acquagym</h3><p>Attività motoria e movimento in acqua, individuale o di gruppo.</p><span class="go">Scopri di più →</span></div>
         </a>
-
-        <a class="card" href="complementari.html">
-          <img src="img/complementari.jpg" alt="Servizi complementari">
-          <div class="cap">
-            <h3>Servizi complementari</h3>
-            <p>EMS, pressoterapia e Digital Coaching.</p>
-            <span class="go">Scopri di più →</span>
-          </div>
+        <a class="card" href="servizi.html#complementari">
+          <div class="cap"><h3>Servizi complementari</h3><p>EMS, pressoterapia e supporto digitale al percorso di allenamento.</p><span class="go">Scopri di più →</span></div>
         </a>
-
       </div>
-
     </div>
   </section>
 
-
-  <!-- PALESTRA E PISCINA -->
+  <!-- SPAZI -->
   <section class="duo">
-
     <div class="pan a">
-      <img src="img/piscina.jpg" alt="Piscina">
       <div>
         <p class="kick">MOVIMENTO IN ACQUA</p>
         <h2>Piscina</h2>
-        <p>Attività motoria, acquagym e ginnastica in acqua.</p>
-        <a class="btn ghost" href="acqua.html">Scopri le attività →</a>
+        <p>Attività motoria, acquagym e ginnastica in acqua: il movimento prende una forma diversa.</p>
+        <a class="btn ghost" href="servizi.html#acqua">Scopri le attività →</a>
       </div>
     </div>
-
     <div class="pan b">
-      <img src="img/palestra.jpg" alt="Palestra">
       <div>
         <p class="kick">ALLENAMENTO E FUNZIONALITÀ</p>
         <h2>Palestra</h2>
-        <p>Allenamento individuale, funzionale e di gruppo.</p>
-        <a class="btn ghost" href="personal-training.html">Scopri le attività →</a>
+        <p>Spazi e strumenti per lavorare su forza, controllo motorio e capacità fisiche.</p>
+        <a class="btn ghost" href="servizi.html#training">Scopri le attività →</a>
       </div>
     </div>
-
   </section>
-
 
   <!-- LONGEVITY -->
   <section class="white">
     <div class="wrap split2">
-
       <div class="r">
         <p class="kick">LONGEVITY MOVEMENT PROTOCOL</p>
-
-        <h2>
-          Non soltanto vivere più a lungo.
-          <em>Vivere meglio.</em>
-        </h2>
-
-        <p>
-          Un percorso dedicato allo sviluppo e
-          al mantenimento delle capacità funzionali
-          attraverso esercizio, valutazioni e
-          monitoraggio nel tempo.
-        </p>
-
-        <a class="btn dk" href="longevity.html">
-          Scopri Longevity →
-        </a>
+        <h2>Non soltanto vivere più a lungo. <em>Vivere meglio.</em></h2>
+        <p>Un percorso dedicato allo sviluppo e al mantenimento delle capacità funzionali attraverso esercizio, valutazioni e monitoraggio nel tempo.</p>
+        <p>Forza, equilibrio, mobilità, cammino, potenza e capacità aerobica: qualità che contribuiscono a sostenere la funzionalità e l'autonomia nella vita quotidiana.</p>
+        <a class="btn dk" href="longevity.html">Scopri il Longevity Protocol →</a>
       </div>
-
-      <div>
-        <canvas id="dna" data-light></canvas>
-      </div>
-
+      <div><canvas id="dna" data-light></canvas></div>
     </div>
   </section>
-
 
   <!-- CHI SONO -->
   <section class="dark">
     <div class="wrap split2">
-
-      <div class="foto r">
-        <img src="foto-gianluca.jpg" alt="Dott. Gianluca Greco">
-      </div>
-
+      <div class="foto r"><img src="foto-gianluca.jpg" alt="Dott. Gianluca Greco"></div>
       <div class="r">
         <p class="kick">CHI SONO</p>
-
-        <h2>
-          Competenza e passione.
-          <em>Un metodo, una visione.</em>
-        </h2>
-
-        <p>
-          Sono Gianluca Greco, chinesiologo clinico
-          e posturologo. Mi occupo di postura,
-          movimento e sviluppo delle capacità
-          motorie attraverso percorsi personalizzati.
-        </p>
-
-        <a class="btn ghost" href="chi-sono.html">
-          Scopri chi sono →
-        </a>
+        <h2>Competenza e passione. <em>Un metodo, una visione.</em></h2>
+        <p>Sono Gianluca Greco, chinesiologo clinico e posturologo. Mi occupo di postura, movimento e sviluppo delle capacità motorie attraverso percorsi personalizzati.</p>
+        <p>Il mio lavoro mette al centro la persona: ascolto, valutazione, programmazione dell'esercizio e verifica dei progressi.</p>
+        <a class="btn ghost" href="chi-sono.html">Scopri il mio percorso →</a>
       </div>
-
     </div>
   </section>
 
-
-  <!-- CORPORATE -->
+  <!-- AZIENDE -->
   <section class="dark tech">
     <div class="wrap">
-
       <p class="kick">NEXORA · CORPORATE WELLNESS</p>
-
-      <h2>
-        Il benessere delle persone.
-        <em>Una risorsa per le aziende.</em>
-      </h2>
-
-      <p>
-        Progetti aziendali dedicati al movimento,
-        alle valutazioni motorie e alla promozione
-        del benessere.
-      </p>
-
-      <a class="btn ghost" href="corporate.html">
-        Scopri Nexora →
-      </a>
-
+      <h2>Il benessere delle persone. <em>Una risorsa per le aziende.</em></h2>
+      <p>Progetti per le organizzazioni che vogliono promuovere movimento, consapevolezza e benessere attraverso valutazioni, programmi di attività e iniziative dedicate ai collaboratori.</p>
+      <a class="btn ghost" href="corporate.html">Scopri Nexora →</a>
     </div>
   </section>
-
 
   <!-- CONTATTO -->
   <section class="white">
     <div class="wrap">
-
       <p class="kick">IL PRIMO PASSO</p>
-
-      <h2>
-        Inizia il tuo percorso.
-        <em>Partiamo da te.</em>
-      </h2>
-
-      <p>
-        Raccontami i tuoi obiettivi e scopri
-        quale percorso può essere adatto alle tue esigenze.
-      </p>
-
-      <a class="btn dk" href="contatti.html">
-        Contattami →
-      </a>
-
+      <h2>Inizia il tuo percorso. <em>Partiamo da te.</em></h2>
+      <p>Raccontami i tuoi obiettivi e valutiamo insieme quale percorso può essere adatto alle tue esigenze.</p>
+      <a class="btn dk" href="contatti.html">Contattami →</a>
     </div>
   </section>
 
 </main>
-
 <script src="data.js"></script>
 <script src="app.js"></script>
-
 </body>
 </html>
+'''
 
+path = Path("/mnt/data/index.html")
+path.write_text(html, encoding="utf-8")
+print(f"Creato: {path} ({path.stat().st_size} byte)")
